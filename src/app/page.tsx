@@ -1,65 +1,151 @@
-import Image from "next/image";
+const modules = [
+  {
+    number: "01",
+    title: "What is Claude Code?",
+    description:
+      "Claude Code is Anthropic's official CLI tool that brings Claude directly into your terminal. It understands your codebase, runs commands, edits files, and manages git — all through natural language.",
+    items: [
+      "Agentic coding assistant that lives in your terminal",
+      "Reads, searches, and edits files across your project",
+      "Runs shell commands and interprets results",
+      "Manages git workflow: commits, branches, PRs",
+    ],
+    accent: "bg-orange-500",
+  },
+  {
+    number: "02",
+    title: "Getting Started",
+    description:
+      "Install Claude Code globally with npm, then run it inside any project directory. It picks up context from your codebase automatically.",
+    items: [
+      "npm install -g @anthropic-ai/claude-code",
+      "cd your-project && claude",
+      "Use CLAUDE.md to give project-specific guidance",
+      "Configure with /config or settings.json",
+    ],
+    code: true,
+    accent: "bg-blue-500",
+  },
+  {
+    number: "03",
+    title: "Core Workflows",
+    description:
+      "Claude Code handles the full development lifecycle — from exploring unfamiliar code to shipping polished pull requests.",
+    items: [
+      "Ask questions: \"How does auth work in this app?\"",
+      "Fix bugs: \"The login form crashes on empty email\"",
+      "Add features: \"Add dark mode toggle to the navbar\"",
+      "Refactor: \"Extract this into a reusable hook\"",
+    ],
+    accent: "bg-emerald-500",
+  },
+  {
+    number: "04",
+    title: "Slash Commands",
+    description:
+      "Slash commands provide quick access to common operations without typing full instructions.",
+    items: [
+      "/help — Get help with Claude Code features",
+      "/init — Generate a CLAUDE.md for your project",
+      "/compact — Compress conversation context",
+      "/clear — Reset conversation history",
+    ],
+    code: true,
+    accent: "bg-violet-500",
+  },
+  {
+    number: "05",
+    title: "Best Practices",
+    description:
+      "Get the most out of Claude Code by being specific, iterating quickly, and leveraging its understanding of your full codebase.",
+    items: [
+      "Be specific: mention file names, function names, line numbers",
+      "Use CLAUDE.md to document project conventions",
+      "Let Claude run tests after making changes",
+      "Review diffs before accepting — you're always in control",
+    ],
+    accent: "bg-rose-500",
+  },
+  {
+    number: "06",
+    title: "Advanced Features",
+    description:
+      "Power users can extend Claude Code with custom tools, hooks, and multi-agent workflows for complex tasks.",
+    items: [
+      "Hooks: run shell commands on tool-call events",
+      "MCP servers: connect external tools and data sources",
+      "Headless mode: run Claude in CI/CD pipelines",
+      "Sub-agents: parallelize research and code tasks",
+    ],
+    accent: "bg-amber-500",
+  },
+];
+
+function ModuleCard({
+  mod,
+}: {
+  mod: (typeof modules)[number];
+}) {
+  return (
+    <div className="group rounded-2xl border border-white/10 bg-white/[0.03] p-8 transition-all hover:border-white/20 hover:bg-white/[0.06]">
+      <div className="mb-4 flex items-center gap-3">
+        <span
+          className={`${mod.accent} flex h-10 w-10 items-center justify-center rounded-lg text-sm font-bold text-white`}
+        >
+          {mod.number}
+        </span>
+        <h2 className="text-xl font-semibold text-white">{mod.title}</h2>
+      </div>
+      <p className="mb-6 leading-relaxed text-neutral-400">
+        {mod.description}
+      </p>
+      <ul className="space-y-3">
+        {mod.items.map((item) => (
+          <li key={item} className="flex items-start gap-3">
+            <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-neutral-600" />
+            {mod.code ? (
+              <code className="font-mono text-sm text-neutral-300">{item}</code>
+            ) : (
+              <span className="text-sm text-neutral-300">{item}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-[#0a0a0a] text-white">
+      {/* Hero */}
+      <header className="flex flex-col items-center px-6 pt-24 pb-16 text-center">
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-neutral-400">
+          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          Training Guide
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <h1 className="mb-4 max-w-3xl text-5xl font-bold leading-tight tracking-tight sm:text-6xl">
+          Claude Code
+        </h1>
+        <p className="max-w-2xl text-lg leading-relaxed text-neutral-400">
+          Learn how to use Anthropic&apos;s agentic coding tool to build, debug,
+          and ship software faster — all from your terminal.
+        </p>
+      </header>
+
+      {/* Modules grid */}
+      <main className="mx-auto max-w-6xl px-6 pb-24">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {modules.map((mod) => (
+            <ModuleCard key={mod.number} mod={mod} />
+          ))}
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 py-8 text-center text-sm text-neutral-500">
+        Built with Claude Code &middot; claude.ai/code
+      </footer>
     </div>
   );
 }
